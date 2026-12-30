@@ -3,8 +3,7 @@ name: Validate build
 on:
   push:
     branches:
-      - develop
-      - preview
+      - maintenance/validate-reference-2026-12-30
   pull_request:
     branches:
       - main
