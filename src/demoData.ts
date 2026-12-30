@@ -7,9 +7,11 @@ import type { Device, ImportResult, PlatformFamily } from './types';
 type Template={platform:PlatformFamily;manufacturer:string;model:string;os:string;versions:string[];weight:number;productName?:string;architecture?:string;earliestEnrollment?:string};
 // Illustrative fleet mix, not observed market share. All snapshots are synthetic.
 const windowsFleet=['25H2','25H2','25H2','26H2','26H2','24H2','24H2'];
-const appleFleet=['27.3.1','27.3','27.3','27.3','27.2','27.2','27.2','27.2','27.0.1','27','26.7.4','26.7.2','26.7.2','26.6.1'];
+const appleFleet=['27.3.1','27.3','27.3','27.3','27.2','27.2','27.2','27.2','27.0.1','27','26.7.3','26.7.2','26.7.2','26.6.1'];
 const appleNew=['27.3.1','27.3','27.3','27.3','27.2','27.2','27.0.1','27'];
-const macFleet=appleFleet.filter(version=>version!=='27.0.1');
+// 26.7.4 was released only for older iPads, not the mobile models in this demo.
+// macOS Tahoe 26.7.4 is a separate release and remains valid in the Mac fleet.
+const macFleet=appleFleet.filter(version=>version!=='27.0.1').map(version=>version==='26.7.3'?'26.7.4':version);
 const macIntel=['26.7.5','26.7.4','26.7.2','26.7.2','26.6.1'];
 const templates:Template[]=[
   {platform:'windows',manufacturer:'Dell',model:'Dell Pro 16 PC16250',os:'Windows',versions:windowsFleet,weight:10},
@@ -120,7 +122,10 @@ const windowsBuilds:Record<string,DatedVersion[]>={
   '26H1':[dated('28000.3779','2026-12-08',55),dated('28000.3782','2026-12-10',8),dated('28000.3784','2026-12-11',12),dated('28000.3501','2026-11-10',18),dated('28000.3231','2026-10-13',7)],
   '23H2':[dated('22631.7714','2026-11-13',45),dated('22631.7711','2026-11-10',25),dated('22631.7652','2026-10-13',15),dated('22631.7582','2026-09-08',10),dated('22631.7517','2026-08-11',5)]
 };
-const appleDates:Record<string,string>={'27.3.1':'2026-12-21','26.7.5':'2026-12-21','27.3':'2026-12-14','27.2':'2026-10-26','27.0.1':'2026-09-28','27':'2026-09-14','26.7.4':'2026-12-14','26.7.2':'2026-10-26','26.6.1':'2026-08-17'};
+const appleDates:Record<string,string>={'27.3.1':'2026-12-21','26.7.5':'2026-12-21','27.3':'2026-12-14','27.2':'2026-10-26','27.0.1':'2026-09-28','27':'2026-09-14','26.7.4':'2026-12-14','26.7.3':'2026-11-09','26.7.2':'2026-10-26','26.6.1':'2026-08-17'};
+// Apple security releases, verified 2026-12-30: https://support.apple.com/en-us/100100
+// The same version string can have different release dates across Apple platforms.
+const macDates:Record<string,string>={...appleDates,'26.6.1':'2026-08-06'};
 const androidDates:Record<string,string>={'17':'2026-06-16','16':'2025-06-10','15':'2024-10-15'};
 const linuxDates:Record<string,string>={'Ubuntu 26.04.1 LTS':'2026-08-27','Ubuntu 24.04.5 LTS':'2026-09-10','Ubuntu 24.04.4 LTS':'2026-02-12','Ubuntu 22.04 LTS':'2022-04-21','Red Hat Enterprise Linux 10':'2025-05-20','Red Hat Enterprise Linux 9':'2022-05-17'};
 const androidPatchLevels=[
@@ -154,7 +159,7 @@ function demoVersion(i:number,t:Template,age:number){
     const release=choose(available.length?available:t.versions,i,7);
     return '10.0.'+chooseDated(windowsBuilds[release],i,8,observed);
   }
-  const dates=t.platform==='android'?androidDates:t.platform==='linux'?linuxDates:appleDates;
+  const dates=t.platform==='android'?androidDates:t.platform==='linux'?linuxDates:t.platform==='macos'?macDates:appleDates;
   const available=t.versions.filter(version=>Date.parse(dates[version]??'2000-01-01')<=observed);
   return choose(available.length?available:t.versions,i,9);
 }

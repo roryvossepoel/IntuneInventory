@@ -252,6 +252,17 @@ test('refreshed demo has consistent scope and realistic release and patch variet
         if(observed!==null)assert.ok(observed>=Date.parse('2026-12-21'));
       }
     }
+    // Apple 26.7.4/26.7.5 were not released for the iPhone or iPad models in this fixture.
+    const mobileApple=devices.filter(d=>d.platform==='ios'||d.platform==='ipados');
+    assert.ok(mobileApple.every(d=>!['26.7.4','26.7.5'].includes(d.raw['OS version'])));
+    if(Date.now()>=Date.parse('2026-12-23')) {
+      assert.ok(mobileApple.some(d=>d.raw['OS version']==='26.7.3'));
+      assert.ok(devices.some(d=>d.platform==='macos'&&d.raw['OS version']==='26.7.4'));
+    }
+    for(const d of mobileApple.filter(d=>d.raw['OS version']==='26.7.3')) {
+      const observed=parseInventoryDate(d.lastCheckIn);
+      if(observed!==null)assert.ok(observed>=Date.parse('2026-11-09'));
+    }
     const specialized = windows.filter(d => d.raw['OS version'].startsWith('10.0.28000.'));
     assert.ok(specialized.length > 0);
     for (const d of specialized) {
