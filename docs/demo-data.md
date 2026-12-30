@@ -15,6 +15,8 @@ Reference sources reviewed on 2026-12-23 (Windows and Android December baseline 
 - [Ubuntu release cycle](https://ubuntu.com/about/release-cycle)
 - [Microsoft Intune supported operating systems and browsers](https://learn.microsoft.com/mem/intune/fundamentals/supported-devices-browsers)
 
+Reference correction verified on 2026-12-30 against [Apple security releases](https://support.apple.com/en-us/100100): the existing iPhone and iPad templates use 26.7.3 (November 9) instead of 26.7.4 (December 14). iPadOS 26.7.4 and 26.7.5 target older iPads not included in this fleet. macOS Tahoe 26.7.4 remains valid; its 26.6.1 release was August 6, whereas iOS/iPadOS 26.6.1 was August 17. The synthetic Intel MacBook Pro cohort assumes the four-Thunderbolt-3-port model that supports Tahoe ([Apple model identification](https://support.apple.com/en-us/108052)); the generic imported model label is not sufficient to distinguish that variant.
+
 Real customer inventory is not used.
 
 The 11,478-registration interactive demo retains all platform templates and scales the shared user pool to preserve examples of multi-device ownership. Developer performance fixtures can call `createDemoInventory(15462)` to retain the larger synthetic workload; imported inventory is not sampled or capped by this demo setting.
