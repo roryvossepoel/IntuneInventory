@@ -56,6 +56,8 @@ try {
   const previewCounts=await deviceStory.locator('.homeReportPriorities>div strong').allTextContents();
   assert.ok(previewCounts.every(count=>Number(count.replace(/[^0-9]/g,''))>0));
   const footer=page.locator('.productFooter');
+  const copyrightYear=await page.evaluate(()=>new Date().getFullYear());
+  assert.ok((await footer.locator('.productFooterBottom span').first().textContent()).startsWith('© '+copyrightYear+' Intune Device Inventory Analyzer'),'Copyright uses the current year');
   assert.deepEqual(await footer.locator('h3').allTextContents(),['Explore','Project','Private by design']);
   assert.deepEqual(await footer.locator('.productFooterGrid button').allTextContents(),['Dashboard','Device Explorer','Reports','FAQ']);
   for(const width of [1920,1440,1280,1024,1021,1020,961,390,320]){

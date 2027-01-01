@@ -200,7 +200,7 @@ export default function AppV2(){
         <section><h3>Project</h3><a href="https://github.com/roryvossepoel/Intune-Device-Inventory-Analyzer" target="_blank" rel="noreferrer">GitHub repository</a><a href="https://intuneinventory.com" rel="noreferrer">intuneinventory.com</a></section>
         <section className="productFooterPrivacy"><h3>Private by design</h3><p>Inventory files are processed in your browser. The Analyzer does not upload device or user data.</p></section>
       </div>
-      <div className="productFooterBottom"><span>© 2026 Intune Device Inventory Analyzer · Open source · Provided as-is · Not affiliated with Microsoft</span><span><b>v0.1.0</b></span></div>
+      <div className="productFooterBottom"><span>© {new Date().getFullYear()} Intune Device Inventory Analyzer · Open source · Provided as-is · Not affiliated with Microsoft</span><span><b>v0.1.0</b></span></div>
     </div></footer>
     <InventoryPageLoading ref={pageLoading.indicator}/>
     {selected&&<DeviceDetailPanel device={selected} onClose={()=>setSelected(null)}/>}
